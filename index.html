@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Quieres ser mi Valentín?</title>
+
+<style>
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Fondo animado suave */
+body::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(-45deg, #eb91eb, #fc913a, #4f3786, #ff4e50);
+    background-size: 300% 300%;
+    animation: fondoAnimado 15s ease infinite;
+    z-index: -1;
+}
+
+@keyframes fondoAnimado {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+.contenedor {
+    padding: 20px;
+    width: 100%;
+    max-width: 500px;
+}
+
+h1 {
+    font-size: clamp(24px, 5vw, 36px);
+    color: white;
+}
+
+.botones {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: 15px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    min-width: 120px;
+}
+
+.si { background-color: #28a745; color: white; }
+.no { background-color: #dc3545; color: white; }
+
+button:hover { transform: scale(1.1); }
+button:active { transform: scale(0.95); }
+
+/* Pantallas ocultas */
+.pantalla { display: none; }
+
+/* Imágenes de celebración centradas */
+.celebracion-fotos {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.celebracion-fotos img {
+    width: 80%;
+    max-width: 300px;
+    border-radius: 15px;
+}
+
+img.triste {
+    width: 80%;
+    max-width: 300px;
+    margin-top: 20px;
+    border-radius: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PANTALLA DE PREGUNTA -->
+<div id="pregunta" class="contenedor">
+    <h1>¿Quieres ser mi Valentín? 💖</h1>
+    <div class="botones">
+        <button class="si" onclick="respuestaSi()">Sí</button>
+        <button class="no" onclick="respuestaNo()">No</button>
+    </div>
+</div>
+
+<!-- PANTALLA DE CELEBRACIÓN CON DOS FOTOS -->
+<div id="celebracion" class="pantalla contenedor">
+    <h1>🎉 ¡Siuuuuuuu sabía que dirías que sí! 💕</h1>
+    <div class="celebracion-fotos">
+        <img src="WhatsApp Image 2026-02-14 at 1.08.05 AM.jpeg" alt="Foto 2 de celebración">
+    </div>
+</div>
+
+<!-- PANTALLA TRISTE -->
+<div id="triste" class="pantalla contenedor">
+    <h1>😢 Oh no... no digas eso chikistrikis mi corazón está triste</h1>
+    <img src="Pipipipi.jpg" class="triste" alt="Tristeza">
+</div>
+
+<script>
+function respuestaSi() {
+    document.getElementById("pregunta").style.display = "none";
+    document.getElementById("celebracion").style.display = "block";
+}
+
+function respuestaNo() {
+    document.getElementById("pregunta").style.display = "none";
+    document.getElementById("triste").style.display = "block";
+}
+</script>
+
+</body>
+</html>
